@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, My Love ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #17243E;
+    color: #FFF5E8;
+    font-family: Georgia, serif;
+}
+
+/* WELCOME PAGE */
+
+.birthday-card {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.baby-photo {
+    width: 400px;
+    height: 280px;
+    object-fit: cover;
+    border: 5px solid #F2A15B;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+}
+
+.birthday-card h1 {
+    font-size: clamp(28px, 4vw, 42px);
+    margin-bottom: 18px;
+}
+
+.welcome-text {
+    max-width: 500px;
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.small-heading {
+    color: #F2A15B;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.open-button {
+    background: #F2A15B;
+    color: #17243E;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.open-button:hover {
+    transform: scale(1.06);
+}
+
+/* SCRAPBOOK PAGE */
+
+.surprise-page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+/* THE WHOLE SCRAPBOOK COMPOSITION */
+
+.scrapbook {
+    width: min(1100px, 100%);
+    min-height: 75vh;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 430px 430px;
+    justify-content: center;
+    align-items: center;
+    column-gap: 8px;
+}
+
+/* MESSAGE */
+
+.intro-writing {
+    width: 100%;
+    padding: 15px;
+    position: relative;
+    z-index: 5;
+}
+
+.intro-writing h2 {
+    color: #F2A15B;
+    font-size: 32px;
+    margin-bottom: 22px;
+}
+
+#animated-text {
+    color: #FFF5E8;
+    font-size: 17px;
+    line-height: 1.8;
+    word-break: normal;
+overflow-wrap: normal;
+margin-left: 0px;
+}
+
+.letter {
+    display: inline;
+    white-space: pre-wrap;
+    opacity: 0;
+    animation: letterSettle 0.85s ease forwards;
+}
+
+@keyframes letterSettle {
+    0% {
+        opacity: 0;
+        position: relative;
+        top: -35px;
+    }
+
+    65% {
+        opacity: 1;
+        top: 4px;
+    }
+
+    100% {
+        opacity: 1;
+        top: 0;
+    }
+}
+
+
+/* POLAROID COLLAGE */
+
+.photo-collage {
+    position: relative;
+    width: 430px;
+    height: 440px;
+    margin-left: 10%;
+}
+
+.polaroid {
+    position: absolute;
+    width: 210px;
+    background: #FFF5E8;
+    padding: 12px 12px 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+    text-align: center;
+    color: #17243E;
+}
+
+    .photo-placeholder {
+    display: block;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: #D8C9B9;
+}
+
+
+.polaroid p {
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.polaroid-one {
+    top: 120px;
+    left: 5px;
+    transform: rotate(-9deg);
+    z-index: 2;
+}
+
+.polaroid-two {
+    top: 155px;
+    left: 210px;
+    transform: rotate(8deg);
+    z-index: 3;
+}
+
+.polaroid-three {
+    top: -100px;
+    left: 135px;
+    transform: rotate(3deg);
+    z-index: 1;
+}
+
+/* PHONE LAYOUT */
+@media (max-width: 750px) {
+
+    html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    .surprise-page {
+        background: lime !important;
+        width: 100%;
+        min-height: 100vh;
+        padding: 25px 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        overflow-x: hidden;
+    }
+
+    .scrapbook {
+        background: red;
+        width: 100%;
+        max-width: 100%;
+        min-height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .intro-writing {
+        width: 100%;
+        max-width: 100%;
+        padding: 10px;
+        margin: 0;
+        text-align: center;
+    }
+
+    .intro-writing h2 {
+        font-size: 27px;
+        text-align: center;
+    }
+
+    #animated-text {
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    .photo-collage {
+        position: relative;
+        width: 100%;
+        max-width: 340px;
+        height: 390px;
+        margin: 0 auto;
+    }
+
+    .polaroid {
+        width: 150px;
+        padding: 9px 9px 12px;
+    }
+
+    .photo-placeholder {
+        width: 100%;
+        height: 155px;
+        object-fit: cover;
+    }
+
+    .polaroid-one {
+        top: 100px;
+        left: 5px;
+    }
+
+    .polaroid-two {
+        top: 125px;
+        left: auto;
+        right: 5px;
+    }
+
+    .polaroid-three {
+        top: 0;
+        left: calc(50% - 75px);
+    }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME PAGE -->
+
+<section class="birthday-card">
+
+    <img src="images/baby.png" class="baby-photo" alt="Baby photo">
+    <p class="small-heading">
+        Always knew this cute pic would come in handy one day❤️.
+
+    <h1>Happy Birthday, My Love ❤️🥳</h1>
+
+    <p class="welcome-text">
+        I wanted to do more than just send a text, so I built you a whole website.
+        It took me a while, but I wanted to make you something special...
+        so welcome to your website😗
+    </p>
+
+
+    <button class="open-button" onclick="openSurprise()">
+        OPEN ME
+    </button>
+
+</section>
+
+
+<!-- SCRAPBOOK PAGE -->
+
+<section class="surprise-page" id="surprise-message">
+
+    <div class="scrapbook">
+
+        <div class="intro-writing">
+
+            <h2>A little bit of us ♡</h2>
+
+            <p id="animated-text">
+Every photo holds a memory, every memory holds a little piece of us.
+We don't have a lot of pictures 
+together, so I don't have much to work with...
+Ten months of dating and this is all the content we have?😭
+ Netflix would cancel us after the first episode.
+Anyway, here's season one. 
+Renewed for more memories, hopefully with better camerawork. ❤️
+            </p>
+
+        </div>
+
+
+        <div class="photo-collage">
+
+    <div class="polaroid polaroid-one">
+        <img src="images/photo 1. jpeg.jpeg" class="photo-placeholder" alt="Our memory">
+        <p>my favourite human ♡</p>
+    </div>
+
+    <div class="polaroid polaroid-two">
+        <img src="images/photo2. jpeg.jpeg" class="photo-placeholder" alt="My favourite smile">
+        <p>my favourite smile ♡</p>
+    </div>
+
+    <div class="polaroid polaroid-three">
+        <img src="images/photo 3. jpeg.jpeg" class="photo-placeholder" alt="Another memory">
+        <p>another little memory ♡</p>
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<script>
+function animateText() {
+    const paragraph = document.getElementById("animated-text");
+    const text = paragraph.textContent.trim();
+
+    paragraph.innerHTML = "";
+
+    [...text].forEach((letter, index) => {
+        const span = document.createElement("span");
+
+        span.textContent = letter === " " ? "\u00A0" : letter;
+        span.classList.add("letter");
+        span.style.animationDelay = `${index * 0.012}s`;
+
+        paragraph.appendChild(span);
+    });
+}
+
+function openSurprise() {
+    document.querySelector(".birthday-card").style.display = "none";
+
+    const surprise = document.getElementById("surprise-message");
+    surprise.style.display = "flex";
+
+    animateText();
+}
+</script>
+
+</body>
+</html>
