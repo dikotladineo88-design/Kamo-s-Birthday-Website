@@ -1,402 +1,664 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday, My Love ❤️</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
+    <title>Happy Birthday, My Love</title>
 
-body {
-    background: #17243E;
-    color: #FFF5E8;
-    font-family: Georgia, serif;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-/* WELCOME PAGE */
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background-color: #17243E;
+            color: #FFF5E8;
+            font-family: Georgia, serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
 
-.birthday-card {
-    min-height: 100vh;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 30px 20px;
-}
+        /* WELCOME PAGE */
 
-.baby-photo {
-    width: 400px;
-    height: 280px;
-    object-fit: cover;
-    border: 5px solid #F2A15B;
-    border-radius: 12px;
-    margin-bottom: 25px;
-    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
-}
+        .birthday-card {
+            padding: 40px 25px;
+            max-width: 650px;
+            width: 100%;
+        }
 
-.birthday-card h1 {
-    font-size: clamp(28px, 4vw, 42px);
-    margin-bottom: 18px;
-}
+        .small-heading {
+            color: #F2A15B;
+            letter-spacing: 5px;
+            font-size: 12px;
+        }
 
-.welcome-text {
-    max-width: 500px;
-    font-size: 17px;
-    line-height: 1.7;
-    margin-bottom: 25px;
-}
+        h1 {
+            font-size: 45px;
+            font-weight: normal;
+            margin: 30px 0;
+        }
 
-.small-heading {
-    color: #F2A15B;
-    font-style: italic;
-    margin-bottom: 25px;
-}
+        p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #E8DCCB;
+        }
 
-.open-button {
-    background: #F2A15B;
-    color: #17243E;
-    border: none;
-    padding: 14px 32px;
-    border-radius: 30px;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
+        button {
+            background-color: #F2A15B;
+            color: #17243E;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 30px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            margin-top: 25px;
+        }
 
-.open-button:hover {
-    transform: scale(1.06);
-}
+        button:hover {
+            background-color: #FFF5E8;
+            transform: scale(1.05);
+        }
 
-/* SCRAPBOOK PAGE */
+        .decoration {
+            color: #F2A15B;
+            font-size: 25px;
+            margin-bottom: 20px;
+        }
 
-.surprise-page {
-    display: none;
-    min-height: 100vh;
-    width: 100%;
-    align-items: center;
-    justify-content: center;
-    padding: 30px 20px;
-}
+        .baby-photo {
+            width: 100%;
+            max-width: 400px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #F2A15B;
+            margin: 20px auto;
+            display: block;
+        }
 
-/* THE WHOLE SCRAPBOOK COMPOSITION */
+        /* SCRAPBOOK PAGE */
 
-.scrapbook {
-    width: min(1100px, 100%);
-    min-height: 75vh;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 430px 430px;
-    justify-content: center;
-    align-items: center;
-    column-gap: 8px;
-}
+        .surprise-card {
+            width: 100%;
+            max-width: 1100px;
+            padding: 30px;
+            margin: 0 auto;
+            animation: fadeIn 1s ease;
+        }
 
-/* MESSAGE */
+        .scrapbook-intro {
+            width: 100%;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: center;
+            gap: 30px;
+            text-align: left;
+        }
 
-.intro-writing {
-    width: 100%;
-    padding: 15px;
-    position: relative;
-    z-index: 5;
-}
+        .intro-writing {
+            min-width: 0;
+            padding: 15px;
+        }
 
-.intro-writing h2 {
-    color: #F2A15B;
-    font-size: 32px;
-    margin-bottom: 22px;
-}
+        #animated-text {
+            visibility: hidden;
+            color: #FFF5E8;
+            font-family: Georgia, serif;
+            font-size: 22px;
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
 
-#animated-text {
-    color: #FFF5E8;
-    font-size: 17px;
-    line-height: 1.8;
-    word-break: normal;
-overflow-wrap: normal;
-margin-left: 0px;
-}
+        .letter {
+            display: inline;
+            opacity: 0;
+            animation: letterSettle 0.8s ease forwards;
+        }
 
-.letter {
-    display: inline;
-    white-space: pre-wrap;
-    opacity: 0;
-    animation: letterSettle 0.85s ease forwards;
-}
+        @keyframes letterSettle {
+            from {
+                opacity: 0;
+            }
 
-@keyframes letterSettle {
-    0% {
-        opacity: 0;
-        position: relative;
-        top: -35px;
-    }
+            to {
+                opacity: 1;
+            }
+        }
 
-    65% {
-        opacity: 1;
-        top: 4px;
-    }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
 
-    100% {
-        opacity: 1;
-        top: 0;
-    }
-}
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* LETTER PAGE */
 
+        .letter-page {
+            width: 100%;
+            max-width: 850px;
+            padding: 40px 25px;
+            margin: 0 auto;
+            animation: fadeIn 1s ease;
+        }
 
-/* POLAROID COLLAGE */
-
-.photo-collage {
-    position: relative;
-    width: 430px;
-    height: 440px;
-    margin-left: 10%;
-}
-
-.polaroid {
-    position: absolute;
-    width: 210px;
-    background: #FFF5E8;
-    padding: 12px 12px 16px;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.35);
-    text-align: center;
-    color: #17243E;
-}
-
-    .photo-placeholder {
-    display: block;
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    background: #D8C9B9;
-}
+        .letter-container {
+    background-color: #E4DCCB;
+    border: 2px solid #B89B78;
+    border-radius: 5px;
+    padding: 40px;
+    text-align: left;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
 
 
-.polaroid p {
-    font-size: 13px;
-    margin-top: 12px;
-}
+        }
 
-.polaroid-one {
-    top: 120px;
-    left: 5px;
-    transform: rotate(-9deg);
-    z-index: 2;
-}
+        .letter-container h2 {
+            color:#754B3A;
+            font-size: 34px;
+            font-weight: normal;
+            text-align: center;
+            margin: 25px 0 35px;
+        }
 
-.polaroid-two {
-    top: 155px;
-    left: 210px;
-    transform: rotate(8deg);
-    z-index: 3;
-}
+        .letter-content p {
+            color:  #41433C;
+            font-size: 17px;
+            line-height: 2;
+            margin-bottom: 22px;
+        }
 
-.polaroid-three {
-    top: -100px;
-    left: 135px;
-    transform: rotate(3deg);
-    z-index: 1;
-}
-
-/* PHONE LAYOUT */
-@media (max-width: 750px) {
-
-    html, body {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: hidden;
-    }
-
-    .surprise-page {
-        background: lime !important;
-        width: 100%;
-        min-height: 100vh;
-        padding: 25px 15px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        overflow-x: hidden;
-    }
-
-    .scrapbook {
-        background: red;
-        width: 100%;
-        max-width: 100%;
-        min-height: auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-    }
-
-    .intro-writing {
-        width: 100%;
-        max-width: 100%;
-        padding: 10px;
-        margin: 0;
-        text-align: center;
-    }
-
-    .intro-writing h2 {
-        font-size: 27px;
-        text-align: center;
-    }
-
-    #animated-text {
-        width: 100%;
-        max-width: 100%;
-        margin: 0;
-        font-size: 16px;
-        line-height: 1.8;
-        overflow-wrap: anywhere;
-        word-break: normal;
-    }
-
-    .photo-collage {
-        position: relative;
-        width: 100%;
-        max-width: 340px;
-        height: 390px;
-        margin: 0 auto;
-    }
-
-    .polaroid {
-        width: 150px;
-        padding: 9px 9px 12px;
-    }
-
-    .photo-placeholder {
-        width: 100%;
-        height: 155px;
-        object-fit: cover;
-    }
-
-    .polaroid-one {
-        top: 100px;
-        left: 5px;
-    }
-
-    .polaroid-two {
-        top: 125px;
-        left: auto;
-        right: 5px;
-    }
-
-    .polaroid-three {
-        top: 0;
-        left: calc(50% - 75px);
-    }
-}
+        .letter-content p:last-child {
+            color:  #754B3A;
+            text-align: right;
+            font-style: italic;
+        }
 
 
-</style>
+        /* POLAROID COLLAGE */
+
+        .photo-collage {
+            position: relative;
+            width: 100%;
+            max-width: 430px;
+            height: 440px;
+            margin: 0 auto;
+        }
+
+        .polaroid {
+            position: absolute;
+            background-color: #FFF5E8;
+            padding: 12px 12px 5px;
+            width: 190px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+            transition: transform 0.3s ease;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            height: 220px;
+            background-color: #D8C8B5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #17243E;
+            font-size: 14px;
+            overflow: hidden;
+        }
+
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .polaroid p {
+            color: #17243E;
+            font-family: cursive;
+            font-size: 16px;
+            margin: 12px 0;
+            text-align: center;
+        }
+
+        .polaroid-one {
+            top: 30px;
+            left: 0;
+            transform: rotate(-8deg);
+            z-index: 1;
+        }
+
+        .polaroid-two {
+            top: 150px;
+            left: 180px;
+            transform: rotate(8deg);
+            z-index: 2;
+        }
+
+        .polaroid-three {
+            top: -20px;
+            left: 115px;
+            transform: rotate(2deg);
+            z-index: 3;
+        }
+
+        /* PHONE LAYOUT */
+
+        @media (max-width: 750px) {
+
+            body {
+                padding: 0;
+                align-items: flex-start;
+            }
+
+            .birthday-card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            .small-heading {
+                letter-spacing: 2px;
+            }
+
+            .surprise-card {
+                padding: 25px 15px;
+            }
+
+            .scrapbook-intro {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .intro-writing {
+                width: 100%;
+                padding: 10px 5px;
+            }
+
+            #animated-text {
+                font-size: 17px;
+                line-height: 1.8;
+                overflow-wrap: anywhere;
+            }
+
+            .photo-collage {
+                width: 100%;
+                max-width: 340px;
+                height: 430px;
+                margin: 0 auto;
+            }
+
+            .polaroid {
+                width: 150px;
+                padding: 9px 9px 12px;
+            }
+
+            .photo-placeholder {
+                height: 155px;
+            }
+
+            .polaroid-one {
+                top: 100px;
+                left: 5px;
+            }
+
+            .polaroid-two {
+                top: 125px;
+                left: auto;
+                right: 5px;
+            }
+
+            .polaroid-three {
+                top: 0;
+                left: calc(50% - 75px);
+            }
+
+            .letter-page {
+                padding: 25px 15px;
+            }
+
+            .letter-container {
+                padding: 25px 18px;
+            }
+
+            .letter-container h2 {
+                font-size: 28px;
+            }
+
+            .letter-content p {
+                font-size: 16px;
+                line-height: 1.9;
+            }
+
+        }
+
+    </style>
 </head>
 
 <body>
 
-<!-- WELCOME PAGE -->
+    <!-- WELCOME PAGE -->
 
-<section class="birthday-card">
+    <div class="birthday-card">
 
-    <img src="images/baby.png" class="baby-photo" alt="Baby photo">
-    <p class="small-heading">
-        Always knew this cute pic would come in handy one day❤️.
+        <img src="images/baby.png"
+             alt="Birthday boy as a baby"
+             class="baby-photo">
 
-    <h1>Happy Birthday, My Love ❤️🥳</h1>
+        <div class="small-heading">
+            Always knew this cute picture would come in handy.
+        </div>
 
-    <p class="welcome-text">
-        I wanted to do more than just send a text, so I built you a whole website.
-        It took me a while, but I wanted to make you something special...
-        so welcome to your website😗
+        <h1>Happy Birthday, My Love ❤️🥳</h1>
+
+        <p>
+            I wanted to do more than just send a text, so I built you a whole website.
+            It took me a while, but I wanted to make you something special...
+            so welcome to your website😗
+        </p>
+
+        <button onclick="openSurprise()">
+            OPEN ME →
+        </button>
+
+    </div>
+
+
+    <!-- SCRAPBOOK PAGE -->
+
+    <div id="surprise-message" class="surprise-card" style="display: none;">
+
+        <div class="scrapbook-intro">
+
+            <div class="intro-writing">
+
+                <h2>A little bit of us ♡</h2>
+
+                <p id="animated-text">
+                    Every photo holds a memory, every memory holds a little piece of us.
+                    We don't have a lot of pictures together, so I don't have much to work with...
+                    Ten months of dating and this is all the content we have? 😭
+                    Netflix would cancel us after the first episode.
+                    Anyway, here's season one.
+                    Renewed for more memories, hopefully with better camerawork. ❤️
+                </p>
+
+            </div>
+
+
+            <div class="photo-collage">
+<div class="polaroid polaroid-one">
+    <div class="photo-placeholder">
+        <img src="images/photo 1. jpeg.jpeg" alt="My favourite human">
+    </div>
+    <p>my favourite human ♡</p>
+</div>
+
+
+               <div class="polaroid polaroid-two">
+    <div class="photo-placeholder">
+        <img src="images/photo2. jpeg.jpeg" alt="My favourite smile">
+    </div>
+    <p>my favourite smile ♡</p>
+</div>
+
+
+               <div class="polaroid polaroid-three">
+    <div class="photo-placeholder">
+        <img src="images/photo 3. jpeg.jpeg" alt="Another little memory">
+    </div>
+    <p>another little memory ♡</p>
+</div>
+
+            </div>
+
+        </div>
+<button id="letter-button" onclick="openLetter()" style="display: none;">
+    A LETTER FOR YOU →
+</button>
+
+    </div>
+
+    <!-- LETTER PAGE -->
+
+    <div id="letter-page" class="letter-page" style="display: none;">
+
+        <div class="letter-container">
+
+        <h2>A letter to you ♡</h2>
+
+            
+<div class="letter-content">
+
+    <p>Happy birthday, my love...</p>
+
+    <p>
+        I just want to start off by saying how incredibly grateful I am
+        to have met you.
     </p>
 
+    <p>
+        I love getting to know you. I love the little things about you,
+        the things you probably don't even think twice about. I love
+        seeing you do what you're passionate about, hearing you talk
+        about things you enjoy, and getting to experience the different
+        sides of you. Even the silly, mundane moments have become
+        things I treasure.
+    </p>
 
-    <button class="open-button" onclick="openSurprise()">
-        OPEN ME
-    </button>
+    <p>
+        I really wish I could be there with you today, give you a proper
+        birthday hug and just spend the day with you. Being far away
+        from you on a day like this makes me miss you a little extra.
+       
+    </p>
 
-</section>
+    <p>
+        I hope you know just how much you mean to me. I love you
+        profoundly, and sometimes I don't think I have the words to
+        explain just how much. You're genuinely one of the best things
+        that happened to me this year, and I don't think I'll ever
+        stop being grateful that our paths crossed.
+    </p>
 
+    <p>
+        You've brought so much happiness into my life, and you've
+        made me feel loved in ways that I appreciate more than
+        you probably realise. I hope I get to make you feel even
+        a fraction of the happiness you've brought me.
+    </p>
 
-<!-- SCRAPBOOK PAGE -->
+    <p>
+        I hope this new chapter brings you closer to everything
+        you've been working towards. I hope you experience more
+        happiness, more opportunities, more laughter and more
+        reasons to be proud of yourself. I hope you never become
+        so caught up in life that you forget to appreciate how
+        far you've come.
+    </p>
 
-<section class="surprise-page" id="surprise-message">
+    <p>
+        And selfishly, I hope I get to be there for more of it.
+        More birthdays, more random conversations, more memories,
+        more pictures (because we seriously need to work on that 😭),
+        and more time getting to know you.
+    </p>
 
-    <div class="scrapbook">
+    <p>
+        I wish I could make today as special as you are to me.
+        Even though I can't be there physically, I hope this little
+        piece of me makes you smile.
+    </p>
 
-        <div class="intro-writing">
+    <p>
+        Happy 23rd birthday, mothwaka. I hope you have the loveliest
+        day. You deserve so many good things, and I hope this year
+        gives you plenty of them.
+    </p>
 
-            <h2>A little bit of us ♡</h2>
-
-            <p id="animated-text">
-Every photo holds a memory, every memory holds a little piece of us.
-We don't have a lot of pictures 
-together, so I don't have much to work with...
-Ten months of dating and this is all the content we have?😭
- Netflix would cancel us after the first episode.
-Anyway, here's season one. 
-Renewed for more memories, hopefully with better camerawork. ❤️
-            </p>
+    <p>
+        I love you. Always rooting for you. ❤️
+    </p>
 
         </div>
 
+        <div style="text-align: center;">
+            <button onclick="openLittleThings()">
+                LITTLE THINGS ABOUT YOU →
+            </button>
+        </div>
 
-        <div class="photo-collage">
-
-    <div class="polaroid polaroid-one">
-        <img src="images/photo 1. jpeg.jpeg" class="photo-placeholder" alt="Our memory">
-        <p>my favourite human ♡</p>
     </div>
 
-    <div class="polaroid polaroid-two">
-        <img src="images/photo2. jpeg.jpeg" class="photo-placeholder" alt="My favourite smile">
-        <p>my favourite smile ♡</p>
     </div>
 
-    <div class="polaroid polaroid-three">
-        <img src="images/photo 3. jpeg.jpeg" class="photo-placeholder" alt="Another memory">
-        <p>another little memory ♡</p>
+    <!-- LITTLE THINGS ABOUT YOU -->
+
+
+    <!-- 23 THINGS I LOVE ABOUT YOU -->
+<div id="little-things" class="letter-page" style="display: none;">
+
+        <div class="letter-container">
+
+            <p class="small-heading">23 LITTLE REASONS, OUT OF COUNTLESS OTHERS</p>
+<h2>23 Things I Love About You ♡</h2>
+
+            <div class="letter-content">
+
+               <p><strong>1.</strong> I genuinely love your smile. I don't think I'll ever get tired of seeing it.</p>
+
+<p><strong>2.</strong> I love the way you comfort me, especially when I'm nervous and literally shaking. You somehow manage to calm me down and make everything feel a little less scary.</p>
+
+<p><strong>3.</strong> I love your handsome, cute face. I don't know how you managed to look this good, but I'm certainly not complaining.</p>
+
+<p><strong>4.</strong> I love your stupid sense of humour. You have the most ridiculous sense of humour, and the annoying part is that you actually manage to make me laugh.</p>
+
+<p><strong>5.</strong> I love how honest you are with me. It's something I appreciate more than you probably realise.</p>
+
+<p><strong>6.</strong> I love the way you smell. Goodness, you smell SO good. That's it. That's the reason.</p>
+
+<p><strong>7.</strong> I love how comfortable I can be around you. I don't feel like I have to pretend to be someone else, even when I'm being particularly unserious.</p>
+
+<p><strong>8.</strong> I love your eyes. I genuinely cannot decide whether your eyes or your smile are my favourite features. It's a very difficult competition.</p>
+
+<p><strong>9.</strong> I love listening to your childhood stories. You have some of the most memorable stories, and I could honestly listen to you tell them all over again.</p>
+
+<p><strong>10.</strong> I love how you always make sure I'm safe. You probably don't even realise how much I notice the little things you do.</p>
+
+<p><strong>11.</strong> I love how you let me eat your food. I don't know if you understand how serious this is. Sharing food is an act of love, and I appreciate your sacrifices. 😭</p>
+
+<p><strong>12.</strong> I love your passion for the things you enjoy, whether it's music, your love for M4s, Sundowns, your Xbox or all your Naruto and Uchiha stuff. Every BMW I see somehow makes me think of you.</p>
+
+<p><strong>13.</strong> I love the way you call me by my full name, especially when I'm acting stupid or being stubborn. Nothing humbles me quite like hearing my government name come out of your mouth.</p>
+
+<p><strong>14.</strong> I love your hugs. There's something about being in your arms that makes me feel so comfortable.</p>
+
+<p><strong>15.</strong> I love how supportive you are. It means a lot knowing that I have someone who encourages me and wants to see me do well.</p>
+
+<p><strong>16.</strong> I love your patience. You've never shouted at me, and even when we disagree, you never make me feel like I need to be afraid of having a different opinion.</p>
+
+<p><strong>17.</strong> I love how fun you are to be around. There's never a shortage of something to laugh about, talk about or get up to.</p>
+
+<p><strong>18.</strong> I love your kisses. I don't think I need to explain this one. I just really, really love kissing you.</p>
+
+<p><strong>19.</strong> I love how you let me give you hickeys. Thank you for being such a cooperative participant in my questionable activities. 😭</p>
+
+<p><strong>20.</strong> I love how you inspire me to be better. You make me want to grow, challenge myself and become someone I'm proud of.</p>
+
+<p><strong>21.</strong> I love that you never let me walk next to the road. It's such a small thing, and you probably don't even notice you do it, but I notice every single time.</p>
+
+<p><strong>22.</strong> I love all the little memories we've made together, the conversations, the laughter and even the ordinary moments that have somehow become special to me.</p>
+
+<p><strong>23.</strong> And lastly, I love your dick. I was going to be sentimental and mature about this list, but let's not lie to ourselves. You know exactly what you're working with. 😭❤️</p>
+            </div>
+
+        </div>
+
     </div>
 
-</div>
+    <!-- JAVASCRIPT -->
 
-</div>
-
-</section>
+    <script>
 
 
-<script>
-function animateText() {
-    const paragraph = document.getElementById("animated-text");
-    const text = paragraph.textContent.trim();
 
-    paragraph.innerHTML = "";
 
-    [...text].forEach((letter, index) => {
-        const span = document.createElement("span");
+        function animateText() {
 
-        span.textContent = letter === " " ? "\u00A0" : letter;
-        span.classList.add("letter");
-        span.style.animationDelay = `${index * 0.012}s`;
+            const paragraph = document.getElementById("animated-text");
+            const text = paragraph.textContent;
 
-        paragraph.appendChild(span);
-    });
-}
+            paragraph.innerHTML = "";
+            paragraph.style.visibility = "visible";
 
-function openSurprise() {
-    document.querySelector(".birthday-card").style.display = "none";
+            [...text].forEach((letter, index) => {
 
-    const surprise = document.getElementById("surprise-message");
-    surprise.style.display = "flex";
+                const span = document.createElement("span");
 
-    animateText();
-}
-</script>
+                span.textContent = letter;
+                span.classList.add("letter");
+                span.style.animationDelay = `${index * 0.04}s`;
+
+                paragraph.appendChild(span);
+
+            });
+            setTimeout(() => {
+                document.getElementById("letter-button").style.display = "inline-block";
+            }, text.length * 40 + 800);
+        }
+
+
+        function openSurprise() {
+
+            document.querySelector(".birthday-card").style.display = "none";
+
+            document.getElementById("surprise-message").style.display = "block";
+
+            animateText();
+
+        }
+
+        function openLetter() {
+
+            document.getElementById("surprise-message").style.display = "none";
+
+            document.getElementById("letter-page").style.display = "block";
+
+            window.scrollTo(0, 0);
+
+        }
+
+        function openLittleThings() {
+
+            document.getElementById("letter-page").style.display = "none";
+
+            document.getElementById("little-things").style.display = "block";
+
+            window.scrollTo(0, 0);
+
+        }
+
+
+    </script>
 
 </body>
 </html>
